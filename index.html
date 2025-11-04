@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUZ Fashion - Elegancia Atemporal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-black: #000000;
+            --soft-black: #1a1a1a;
+            --dark-gray: #2d2d2d;
+            --medium-gray: #666666;
+            --light-gray: #e5e5e5;
+            --off-white: #f8f8f8;
+            --pure-white: #ffffff;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--pure-white);
+            color: var(--primary-black);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-black);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--dark-gray);
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 4rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom: 1px solid transparent;
+        }
+
+        .header.scrolled {
+            padding: 1rem 4rem;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2.8rem;
+            font-weight: 300;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--primary-black);
+            letter-spacing: 8px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary-black);
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .logo:hover::after {
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 4rem;
+        }
+
+        .nav-links a {
+            color: var(--primary-black);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.95rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary-black);
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-links a:hover {
+            opacity: 0.6;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        /* Mobile Nav */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: 2px solid var(--primary-black);
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--primary-black);
+            padding: 0.6rem 1.2rem;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .mobile-menu-btn:hover {
+            background: var(--primary-black);
+            color: var(--pure-white);
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 500px;
+            height: 100vh;
+            background: var(--pure-white);
+            z-index: 1001;
+            padding: 5rem 3rem;
+            transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 1px solid var(--light-gray);
+        }
+
+        .mobile-nav.active {
+            right: 0;
+        }
+
+        .mobile-nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .mobile-nav-links a {
+            color: var(--primary-black);
+            text-decoration: none;
+            font-size: 1.8rem;
+            font-weight: 300;
+            font-family: 'Cormorant Garamond', serif;
+            display: block;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--light-gray);
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+
+        .mobile-nav-links a:hover {
+            padding-left: 1rem;
+            opacity: 0.6;
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--primary-black);
+            transition: all 0.3s ease;
+        }
+
+        .close-menu:hover {
+            transform: rotate(90deg);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-slider {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 2s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.6) 100%);
+            z-index: 1;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-slide-1 {
+            background: url('https://images.unsplash.com/photo-1496747611176-843222e1e57c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2073&q=80') center/cover;
+        }
+
+        .hero-slide-2 {
+            background: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover;
+        }
+
+        .hero-slide-3 {
+            background: url('https://images.unsplash.com/photo-1539109136881-3be0616acf4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80') center/cover;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            animation: fadeInUp 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            color: white;
+            max-width: 1000px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 7rem;
+            margin-bottom: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            line-height: 1;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .cta-button {
+            background: transparent;
+            color: var(--pure-white);
+            padding: 1.2rem 3.5rem;
+            border: 2px solid var(--pure-white);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--pure-white);
+            transition: left 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .cta-button:hover {
+            color: var(--primary-black);
+            transform: translateY(-3px);
+        }
+
+        .slider-controls {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: transparent;
+            border: 2px solid var(--pure-white);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slider-dot.active {
+            background: var(--pure-white);
+            transform: scale(1.2);
+        }
+
+        .slider-arrows {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 4rem;
+            z-index: 10;
+            transform: translateY(-50%);
+        }
+
+        .slider-arrow {
+            background: transparent;
+            border: 2px solid var(--pure-white);
+            color: white;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.2rem;
+        }
+
+        .slider-arrow:hover {
+            background: var(--pure-white);
+            color: var(--primary-black);
+        }
+
+        /* Fashion Showcase */
+        .fashion-showcase {
+            min-height: 80vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://img.freepik.com/foto-gratis/joven-chica-rusa-rubia-segura-pone-manos-cintura-mirando-al-lado-aislado-sobre-fondo-purpura-espacio-copia_141793-65233.jpg?semt=ais_hybrid&w=740&q=80') center/cover fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin: 8rem 0;
+        }
+
+        .showcase-content {
+            text-align: center;
+            color: var(--pure-white);
+            z-index: 2;
+            max-width: 800px;
+            padding: 4rem;
+        }
+
+        .showcase-content h2 {
+            font-size: 5rem;
+            margin-bottom: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            line-height: 1.1;
+            letter-spacing: 6px;
+        }
+
+        .showcase-content p {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .showcase-button {
+            background: transparent;
+            color: var(--pure-white);
+            padding: 1.2rem 3.5rem;
+            border: 2px solid var(--pure-white);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .showcase-button:hover {
+            background: var(--pure-white);
+            color: var(--primary-black);
+            transform: translateY(-3px);
+        }
+
+        /* Fashion Gallery */
+        .fashion-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0;
+            max-width: 1800px;
+            margin: 8rem auto;
+            padding: 0 2rem;
+        }
+
+        .fashion-item {
+            height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .fashion-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fashion-item:hover::before {
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .fashion-item:hover {
+            transform: scale(1.02);
+            z-index: 2;
+        }
+
+        .fashion-item-1 {
+            background: url('https://i5.walmartimages.com/asr/53b093b7-74be-4bb7-bb09-7b8b38393670.f63115136ab777a0a463ca137fbae7e4.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF') center/cover;
+        }
+
+        .fashion-item-2 {
+            background: url('https://s.alicdn.com/@sc04/kf/H44821d18dbd949cbbfd5f223ed4f5499i.jpg_300x300.jpg') center/cover;
+        }
+
+        .fashion-item-3 {
+            background: url('https://franciscoplata.com.pe/wp-content/uploads/2021/11/zapato-reyna-ii-rojo.jpg') center/cover;
+        }
+
+        .fashion-item-4 {
+            background: url('https://i.pinimg.com/474x/3a/d7/3e/3ad73e3684c405a05554e6109b8ef32e.jpg') center/cover;
+        }
+
+        .fashion-overlay {
+            color: white;
+            padding: 3rem;
+            text-align: center;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .fashion-item:hover .fashion-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fashion-overlay h3 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            letter-spacing: 4px;
+        }
+
+        .fashion-overlay p {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Collection Hero */
+        .collection-hero {
+            min-height: 80vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://img.kwcdn.com/product/fancy/00699320-3b78-46f7-8972-6feb3e3884e4.jpg?imageMogr2/auto-orient%7CimageView2/2/w/800/q/70/format/webp') center/cover fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 8rem 0;
+            position: relative;
+            color: white;
+        }
+
+        .collection-content {
+            text-align: center;
+            max-width: 900px;
+            padding: 4rem;
+        }
+
+        .collection-content h2 {
+            font-size: 6rem;
+            margin-bottom: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            line-height: 1;
+            letter-spacing: 8px;
+        }
+
+        .collection-content p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 8rem 4rem;
+            max-width: 1800px;
+            margin: 0 auto;
+            background: var(--off-white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 5rem;
+            margin-bottom: 5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            color: var(--primary-black);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 4rem;
+        }
+
+        .product-card {
+            background: var(--pure-white);
+            border: 1px solid var(--light-gray);
+            padding: 0;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary-black);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 550px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--off-white);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+
+        .product-info {
+            padding: 2.5rem 2rem;
+        }
+
+        .product-title {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            color: var(--primary-black);
+            letter-spacing: 2px;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+            color: var(--primary-black);
+            letter-spacing: 1px;
+        }
+
+        .whatsapp-btn {
+            background: var(--primary-black);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--primary-black);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .whatsapp-btn:hover {
+            background: transparent;
+            color: var(--primary-black);
+            transform: translateY(-3px);
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--primary-black);
+            padding: 6rem 4rem;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 4rem;
+            margin-bottom: 4rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            color: var(--pure-white);
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            background: transparent;
+            border: 1px solid var(--pure-white);
+            color: var(--pure-white);
+            padding: 3rem 2.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            min-width: 300px;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-10px);
+            background: var(--pure-white);
+            color: var(--primary-black);
+        }
+
+        .contact-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+
+        .contact-item p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: var(--primary-black);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border: 2px solid var(--primary-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-decoration: none;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background: var(--pure-white);
+            color: var(--primary-black);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 5rem;
+            }
+            
+            .fashion-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .fashion-item {
+                height: 65vh;
+            }
+
+            .header {
+                padding: 1.5rem 2rem;
+            }
+
+            .header.scrolled {
+                padding: 1rem 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3.5rem;
+                letter-spacing: 4px;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+                letter-spacing: 2px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .fashion-gallery {
+                padding: 0 1rem;
+                margin: 4rem auto;
+            }
+            
+            .fashion-item {
+                height: 55vh;
+            }
+            
+            .collection-content h2 {
+                font-size: 3.5rem;
+                letter-spacing: 4px;
+            }
+            
+            .showcase-content h2 {
+                font-size: 3.5rem;
+                letter-spacing: 4px;
+            }
+            
+            .section-title {
+                font-size: 3rem;
+                letter-spacing: 4px;
+            }
+            
+            .product-image {
+                height: 450px;
+            }
+
+            .slider-arrows {
+                padding: 0 1.5rem;
+            }
+
+            .slider-arrow {
+                width: 50px;
+                height: 50px;
+                font-size: 1rem;
+            }
+
+            .products {
+                padding: 4rem 2rem;
+            }
+
+            .header {
+                padding: 1rem 1.5rem;
+            }
+
+            .header.scrolled {
+                padding: 0.8rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 2rem;
+                letter-spacing: 4px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+                letter-spacing: 3px;
+            }
+            
+            .hero p {
+                font-size: 0.9rem;
+            }
+            
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 0.8rem;
+                letter-spacing: 2px;
+            }
+            
+            .fashion-item {
+                height: 50vh;
+            }
+            
+            .product-image {
+                height: 400px;
+            }
+            
+            .mobile-nav {
+                width: 100%;
+            }
+
+            .fashion-gallery {
+                padding: 0 0.5rem;
+                margin: 3rem auto;
+            }
+
+            .products {
+                padding: 3rem 1rem;
+            }
+
+            .whatsapp-float {
+                width: 60px;
+                height: 60px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">LUZ</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <button class="mobile-menu-btn">
+                Menú
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="overlay"></div>
+    <div class="mobile-nav">
+        <button class="close-menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul class="mobile-nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#productos">Productos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-slider">
+            <!-- Slide 1 -->
+            <div class="hero-slide hero-slide-1 active">
+                <div class="hero-content">
+                    <h1>LUZ</h1>
+                    <p>Elegancia Atemporal</p>
+                    <a href="#productos" class="cta-button">Explorar</a>
+                </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="hero-slide hero-slide-2">
+                <div class="hero-content">
+                    <h1>Colección</h1>
+                    <p>Tendencias Exclusivas</p>
+                    <a href="#productos" class="cta-button">Descubrir</a>
+                </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="hero-slide hero-slide-3">
+                <div class="hero-content">
+                    <h1>Estilo</h1>
+                    <p>Sofisticación Pura</p>
+                    <a href="#productos" class="cta-button">Ver Más</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Controles del carrusel -->
+        <div class="slider-controls">
+            <div class="slider-dot active" data-slide="0"></div>
+            <div class="slider-dot" data-slide="1"></div>
+            <div class="slider-dot" data-slide="2"></div>
+        </div>
+        
+        <!-- Flechas de navegación -->
+        <div class="slider-arrows">
+            <div class="slider-arrow prev">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+            <div class="slider-arrow next">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fashion Showcase Section -->
+    <section class="fashion-showcase">
+        <div class="showcase-content">
+            <h2>Destacados</h2>
+            <p>Lo mejor de la temporada</p>
+            <a href="#productos" class="showcase-button">Ver Colección</a>
+        </div>
+    </section>
+
+    <!-- Fashion Gallery -->
+    <section class="fashion-gallery">
+        <div class="fashion-item fashion-item-1">
+            <div class="fashion-overlay">
+                <h3>Camisas</h3>
+                <p>Elegancia refinada</p>
+                <a href="#productos" class="showcase-button">Explorar</a>
+            </div>
+        </div>
+        <div class="fashion-item fashion-item-2">
+            <div class="fashion-overlay">
+                <h3>Chaquetas</h3>
+                <p>Estilo sofisticado</p>
+                <a href="#productos" class="showcase-button">Explorar</a>
+            </div>
+        </div>
+        <div class="fashion-item fashion-item-3">
+            <div class="fashion-overlay">
+                <h3>Calzado</h3>
+                <p>Diseño exclusivo</p>
+                <a href="#productos" class="showcase-button">Explorar</a>
+            </div>
+        </div>
+        <div class="fashion-item fashion-item-4">
+            <div class="fashion-overlay">
+                <h3>Accesorios</h3>
+                <p>Detalles únicos</p>
+                <a href="#productos" class="showcase-button">Explorar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection Hero -->
+    <section class="collection-hero">
+        <div class="collection-content">
+            <h2>Nueva Colección</h2>
+            <p>Descubre las últimas tendencias en moda elegante</p>
+            <a href="#productos" class="cta-button">Ver Todo</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="productos">
+        <h2 class="section-title">Colección</h2>
+        <div class="products-grid">
+            <div class="product-card" onclick="selectProduct('Vestido Elegante', '$89.99')">
+                <div class="product-image">
+                    <img src="https://i.ebayimg.com/images/g/KfwAAeSws5hocZOu/s-l1600.jpg" alt="Vestido Elegante">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Vestido Elegante</h3>
+                    <p class="product-price">$89.99</p>
+                    <a href="#" class="whatsapp-btn" onclick="contactWhatsApp('Vestido Elegante', '$89.99')">
+                        <i class="fab fa-whatsapp"></i> Consultar
+                    </a>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="selectProduct('Camisa Premium', '$65.99')">
+                <div class="product-image">
+                    <img src="https://web.unicrese.com/costarica/wp-content/uploads/sites/5/2025/02/CAMISA-PREMIUN-OFFICE-MANGA-CORTA-DE-HOMBRE-COLOR-NAVY-EN-COSTA-RICA-MARCA-UNICRESE-600x600.jpg" alt="Camisa Premium">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Camisa Premium</h3>
+                    <p class="product-price">$65.99</p>
+                    <a href="#" class="whatsapp-btn" onclick="contactWhatsApp('Camisa Premium', '$65.99')">
+                        <i class="fab fa-whatsapp"></i> Consultar
+                    </a>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="selectProduct('Pantalón de Lujo', '$75.99')">
+                <div class="product-image">
+                    <img src="https://ae01.alicdn.com/kf/S7f14c54cfc0849838e0cc6a55b0cd112H/Trousers-Man-New-In-Spring-Summer-Casual-Cargo-Pants-for-Men-Fashion-Luxury-Aesthetic-Korean-Style.jpg" alt="Pantalón de Lujo">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Pantalón de Lujo</h3>
+                    <p class="product-price">$75.99</p>
+                    <a href="#" class="whatsapp-btn" onclick="contactWhatsApp('Pantalón de Lujo', '$75.99')">
+                        <i class="fab fa-whatsapp"></i> Consultar
+                    </a>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="selectProduct('Chaqueta Moderna', '$120.99')">
+                <div class="product-image">
+                    <img src="https://img.freepik.com/foto-gratis/representacion-bodegones-exhibicion-chaquetas_23-2149745028.jpg?semt=ais_hybrid&w=740&q=80" alt="Chaqueta Moderna">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Chaqueta Moderna</h3>
+                    <p class="product-price">$120.99</p>
+                    <a href="#" class="whatsapp-btn" onclick="contactWhatsApp('Chaqueta Moderna', '$120.99')">
+                        <i class="fab fa-whatsapp"></i> Consultar
+                    </a>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="selectProduct('Zapatos Exclusivos', '$95.99')">
+                <div class="product-image">
+                    <img src="https://nova.hn/cdn/shop/files/bello-calzado-con-taconcito-cerrado-de-enfrente-puntuito-bonito-diseno-y-exclusivo-rojo-35-normal-zapatos-bajitos-424.jpg?v=1721748083" alt="Zapatos Exclusivos">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Zapatos Exclusivos</h3>
+                    <p class="product-price">$95.99</p>
+                    <a href="#" class="whatsapp-btn" onclick="contactWhatsApp('Zapatos Exclusivos', '$95.99')">
+                        <i class="fab fa-whatsapp"></i> Consultar
+                    </a>
+                </div>
+            </div>
+
+            <div class="product-card" onclick="selectProduct('Bolso de Diseñador', '$110.99')">
+                <div class="product-image">
+                    <img src="https://www.elpalaciodehierro.com/on/demandware.static/-/Library-Sites-palacio-content-global/default/dw827a2fe5/images/PLP/PLP-segmentos/Disenadores/Lujo_Mujer/Bolsos-carteras/bolsos-lujo-mujer-SAINT-LAURENT.jpg" alt="Bolso de Diseñador">
+                </div>
+                <div class="product-info">
+                    <h3 class="product-title">Bolso de Diseñador</h3>
+                    <p class="product-price">$110.99</p>
+                    <a href="#" class="whatsapp-btn" onclick="contactWhatsApp('Bolso de Diseñador', '$110.99')">
+                        <i class="fab fa-whatsapp"></i> Consultar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contacto">
+        <h2>Contacto</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>WhatsApp</h3>
+                <p>+1 (555) 123-4567</p>
+            </div>
+            <div class="contact-item">
+                <h3>Email</h3>
+                <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a5cccbc3cae5c9d0dfc3c4d6cdcccacb8bc6cac8">[email&#160;protected]</a></p>
+            </div>
+            <div class="contact-item">
+                <h3>Ubicación</h3>
+                <p>123 Fashion Street, NY</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/15551234567?text=Hola! Me interesa conocer más sobre sus productos de LUZ Fashion" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const closeMenuBtn = document.querySelector('.close-menu');
+        const mobileNav = document.querySelector('.mobile-nav');
+        const overlay = document.querySelector('.overlay');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
+
+        function openMenu() {
+            mobileNav.classList.add('active');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMenu() {
+            mobileNav.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        mobileMenuBtn.addEventListener('click', openMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Product selection
+        function selectProduct(name, price) {
+            event.currentTarget.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                event.currentTarget.style.transform = 'translateY(-10px)';
+            }, 100);
+            console.log(`Producto seleccionado: ${name} - ${price}`);
+        }
+
+        // WhatsApp contact
+        function contactWhatsApp(productName, price) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            const phoneNumber = '15551234567';
+            const message = `Hola! Me interesa el producto: ${productName} (${price}). ¿Podrías darme más información?`;
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Carousel functionality
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.slider-dot');
+        const prevArrow = document.querySelector('.slider-arrow.prev');
+        const nextArrow = document.querySelector('.slider-arrow.next');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function goToSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            goToSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            goToSlide(currentSlide - 1);
+        }
+
+        function startSlideShow() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        function stopSlideShow() {
+            clearInterval(slideInterval);
+        }
+
+        nextArrow.addEventListener('click', function() {
+            stopSlideShow();
+            nextSlide();
+            startSlideShow();
+        });
+
+        prevArrow.addEventListener('click', function() {
+            stopSlideShow();
+            prevSlide();
+            startSlideShow();
+        });
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', function() {
+                stopSlideShow();
+                goToSlide(index);
+                startSlideShow();
+            });
+        });
+
+        const heroSlider = document.querySelector('.hero-slider');
+        heroSlider.addEventListener('mouseenter', stopSlideShow);
+        heroSlider.addEventListener('mouseleave', startSlideShow);
+
+        startSlideShow();
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s cubic-bezier(0.4, 0, 0.2, 1) forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.product-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Loading animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.6s ease-in-out';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
